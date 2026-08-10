@@ -76,7 +76,8 @@ class PipelineStage:
             wl = WorkloadParams()
 
         mem_term = self.memory_sensitivity / hw.memory_bandwidth
-        compute_term = self.compute_sensitivity / (hw.compute_throughput * hw.pe_count)
+        effective_pe = max(1.0, min(wl.frontier_width, hw.pe_count))
+        compute_term = self.compute_sensitivity / (hw.compute_throughput * effective_pe)
         comm_term = (self.communication_sensitivity * hw.communication_latency) / hw.communication_bandwidth
         cache_factor = 1.0 / hw.cache_factor
 

@@ -63,6 +63,33 @@ DEFAULT_WORKLOAD = {
     "graph_branching_factor": 1.0,
 }
 
+BASELINE_WORKLOADS = {
+    "Narrow / Low-Complexity": {
+        "frontier_width": 1.0,
+        "graph_branching_factor": 1.0,
+        "load_imbalance": 0.0,
+        "branch_divergence": 0.0,
+    },
+    "Typical": {
+        "frontier_width": 5.0,
+        "graph_branching_factor": 2.0,
+        "load_imbalance": 0.25,
+        "branch_divergence": 0.25,
+    },
+    "Wide / High-Complexity": {
+        "frontier_width": 20.0,
+        "graph_branching_factor": 4.0,
+        "load_imbalance": 0.50,
+        "branch_divergence": 0.50,
+    },
+    "Highly Branched Graph": {
+        "frontier_width": 5.0,
+        "graph_branching_factor": 8.0,
+        "load_imbalance": 0.25,
+        "branch_divergence": 0.25,
+    },
+}
+
 ARCHITECTURE_PRESETS = {
     "Custom": {
         "memory_bandwidth": 1.0,
